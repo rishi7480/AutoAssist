@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Track Request #{{ req[0] }} - AutoAssist{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Request #{{ req[0] }}</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Issue:</strong> {{ req[1] }}</p>
+                    <p><strong>Description:</strong> {{ req[2] }}</p>
+                    <p><strong>Status:</strong> <span class="badge status-badge status-{{ req[5]|replace(' ', '-') }}" id="statusBadge">{{ req[5] }}</span></p>
+                    <p><strong>Requested:</strong> {{ req[6] }}</p>
+                    <hr>
+                    <h6>Assigned Mechanic</h6>
+                    {% if req[7] %}
+                    <p id="mechanicInfo"><strong>{{ req[7] }}</strong><br>Phone: <a href="tel:{{ req[8] }}">{{ req[8] }}</a></p>
+                    {% else %}
+                    <p id="mechanicInfo" class="text-muted">Waiting for mechanic assignment...</p>
+                    {% endif %}
+
+                    <div class="tracking-steps mt-4">
+                        <div class="step {% if req[5] in ['Pending','Accepted','On The Way','Completed'] %}active{% endif %}">
+                            <div class="step-icon"><i class="fa-solid fa-clock"></i></div>
+                            <span>Pending</span>
+                        </div>
+                        <div class="step {% if req[5] in ['Accepted','On The Way','Completed'] %}active{% endif %}">
+                            <div class="step-icon"><i class="fa-solid fa-check"></i></div>
+                            <span>Accepted</span>
+                        </div>
+                        <div class="step {% if req[5] in ['On The Way','Completed'] %}active{% endif %}">
+                            <div class="step-icon"><i class="fa-solid fa-motorcycle"></i></div>
+                            <span>On The Way</span>
+                        </div>
+                        <div class="step {% if req[5] == 'Completed' %}active{% endif %}">
+                            <div class="step-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+                            <span>Completed</span>
+                        </div>
+                    </div>
+
+                    <a href="{{ url_for('user.dashboard') }}" class="btn btn-outline-primary w-100 mt-4">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fa-solid fa-map-location-dot"></i> Live Map</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div id="trackingMap" class="map-container-lg"
+                         data-user-lat="{{ req[3] }}"
+                         data-user-lng="{{ req[4] }}"
+                         data-mech-lat="{{ req[9] or '' }}"
+                         data-mech-lng="{{ req[10] or '' }}"
+                         data-status-url="{{ url_for('user.tracking_status', request_id=req[0]) }}">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/tracking.js') }}"></script>
+{% endblock %}

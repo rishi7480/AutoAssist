@@ -1,0 +1,160 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.hero {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 80px 0;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+}
+
+.hero h2 {
+    color: #0d6efd;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    color: #6c757d;
+    margin-bottom: 30px;
+}
+
+.hero-icon {
+    font-size: 12rem;
+    color: #0d6efd;
+    opacity: 0.15;
+}
+
+.section-title {
+    font-weight: 700;
+    color: #212529;
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 12px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px);
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+.stat-card {
+    border-radius: 12px;
+}
+
+.stat-card h2, .stat-card h3, .stat-card h4 {
+    margin-bottom: 0;
+}
+
+.map-container {
+    height: 300px;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.map-container-lg {
+    height: 450px;
+    border-radius: 0 0 12px 12px;
+    z-index: 1;
+}
+
+.status-badge {
+    font-size: 0.85rem;
+    padding: 0.4em 0.8em;
+}
+
+.status-Pending { background-color: #ffc107; color: #000; }
+.status-Accepted { background-color: #0d6efd; color: #fff; }
+.status-On-The-Way { background-color: #fd7e14; color: #fff; }
+.status-Completed { background-color: #198754; color: #fff; }
+.status-Cancelled { background-color: #dc3545; color: #fff; }
+
+.tracking-steps {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 20px 0;
+}
+
+.tracking-steps::before {
+    content: '';
+    position: absolute;
+    top: 35px;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: #dee2e6;
+    z-index: 0;
+}
+
+.tracking-steps .step {
+    text-align: center;
+    z-index: 1;
+    flex: 1;
+}
+
+.tracking-steps .step-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #dee2e6;
+    color: #6c757d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 0.9rem;
+}
+
+.tracking-steps .step.active .step-icon {
+    background: #0d6efd;
+    color: white;
+}
+
+.tracking-steps .step span {
+    font-size: 0.75rem;
+    color: #6c757d;
+}
+
+.tracking-steps .step.active span {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+footer {
+    background: #212529;
+    color: white;
+    padding: 25px 0;
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero h2 { font-size: 1.5rem; }
+    .hero-icon { font-size: 6rem; }
+}

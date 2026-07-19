@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}AutoAssist - Emergency Bike Repair{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><i class="fa-solid fa-motorcycle"></i> AutoAssist</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link active" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/services">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle btn btn-warning ms-lg-2" href="#" data-bs-toggle="dropdown">Login</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="{{ url_for('auth.login') }}">User Login</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('auth.mechanic_login') }}">Mechanic Login</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{{ url_for('auth.admin_login') }}">Admin Login</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1>Bike Breakdown?</h1>
+                <h2>Don't Worry!</h2>
+                <p>Find the nearest available mechanic within minutes. AutoAssist connects riders with verified mechanics instantly.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Request Mechanic</a>
+                    <a href="{{ url_for('auth.mechanic_register') }}" class="btn btn-outline-primary btn-lg">Join as Mechanic</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center mt-4 mt-lg-0">
+                <div class="hero-icon">
+                    <i class="fa-solid fa-motorcycle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5">
+    <h2 class="text-center mb-5 section-title">How It Works</h2>
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="card shadow text-center p-4 h-100">
+                <div class="step-number">1</div>
+                <i class="fa-solid fa-mobile-screen fa-3x text-primary"></i>
+                <h5 class="mt-3">Register & Login</h5>
+                <p class="text-muted">Sign up with mobile OTP verification</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow text-center p-4 h-100">
+                <div class="step-number">2</div>
+                <i class="fa-solid fa-location-dot fa-3x text-danger"></i>
+                <h5 class="mt-3">Share Location</h5>
+                <p class="text-muted">Submit your breakdown location</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow text-center p-4 h-100">
+                <div class="step-number">3</div>
+                <i class="fa-solid fa-user-gear fa-3x text-success"></i>
+                <h5 class="mt-3">Get Mechanic</h5>
+                <p class="text-muted">Nearest mechanic is auto-assigned</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow text-center p-4 h-100">
+                <div class="step-number">4</div>
+                <i class="fa-solid fa-check-circle fa-3x text-warning"></i>
+                <h5 class="mt-3">Track & Complete</h5>
+                <p class="text-muted">Live tracking until repair is done</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5 section-title">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card shadow text-center p-4 h-100">
+                    <i class="fa-solid fa-screwdriver-wrench fa-3x text-primary"></i>
+                    <h4 class="mt-3">Flat Tyre</h4>
+                    <p class="text-muted">Quick puncture repair on the spot</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow text-center p-4 h-100">
+                    <i class="fa-solid fa-battery-half fa-3x text-success"></i>
+                    <h4 class="mt-3">Battery</h4>
+                    <p class="text-muted">Jump start and battery replacement</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow text-center p-4 h-100">
+                    <i class="fa-solid fa-gears fa-3x text-danger"></i>
+                    <h4 class="mt-3">Engine</h4>
+                    <p class="text-muted">Engine troubleshooting and repair</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card shadow text-center p-4 h-100">
+                    <i class="fa-solid fa-gas-pump fa-3x text-warning"></i>
+                    <h4 class="mt-3">Fuel</h4>
+                    <p class="text-muted">Emergency fuel delivery</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container my-5 text-center">
+    <h2 class="section-title mb-3">Ready to Get Help?</h2>
+    <p class="lead text-muted mb-4">Register now and get roadside assistance in minutes.</p>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Get Started</a>
+</section>
+{% endblock %}

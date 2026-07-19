@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - AutoAssist{% endblock %}
+
+{% block content %}
+<nav class="navbar navbar-dark bg-dark shadow">
+    <div class="container">
+        <span class="navbar-brand mb-0 h1"><i class="fa-solid fa-shield-halved"></i> Admin Dashboard</span>
+        <div>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-light btn-sm {% if not reports_mode %}active{% endif %}">Overview</a>
+            <a href="{{ url_for('admin.reports') }}" class="btn btn-outline-light btn-sm {% if reports_mode %}active{% endif %}">Reports</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
+    {% if reports_mode %}
+    <h4 class="mb-4">Reports & Analytics</h4>
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header"><h6 class="mb-0">Feedback Summary</h6></div>
+                <div class="card-body">
+                    <p>Average Rating: <strong>{{ '%.1f'|format(feedback_stats[0] or 0) }} / 5</strong></p>
+                    <p>Total Feedback: <strong>{{ feedback_stats[1] or 0 }}</strong></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header"><h6 class="mb-0">Daily Request Stats (30 days)</h6></div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0">
+                            <thead><tr><th>Date</th><th>Total</th><th>Completed</th></tr></thead>
+                            <tbody>
+                                {% for d in daily_stats %}
+                                <tr><td>{{ d[0] }}</td><td>{{ d[1] }}</td><td>{{ d[2] }}</td></tr>
+                                {% else %}
+                                <tr><td colspan="3" class="text-muted p-3">No data yet</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card shadow">
+        <div class="card-header"><h6 class="mb-0">Customer Feedback</h6></div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light"><tr><th>Request</th><th>User</th><th>Mechanic</th><th>Rating</th><th>Comments</th><th>Date</th></tr></thead>
+                    <tbody>
+                        {% for f in feedback_list %}
+                        <tr>
+                            <td>#{{ f[0] }}</td><td>{{ f[1] }}</td><td>{{ f[2] or 'N/A' }}</td>
+                            <td>{% for i in range(f[3]) %}<i class="fa-solid fa-star text-warning"></i>{% endfor %}</td>
+                            <td>{{ f[4] or '-' }}</td><td>{{ f[5] }}</td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="6" class="text-muted p-3">No feedback yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="row g-4 mb-4">
+        <div class="col-md-2"><div class="card stat-card shadow text-center p-3"><h6>Users</h6><h3>{{ total_users }}</h3></div></div>
+        <div class="col-md-2"><div class="card stat-card shadow text-center p-3"><h6>Mechanics</h6><h3>{{ total_mechanics }}</h3></div></div>
+        <div class="col-md-2"><div class="card stat-card shadow text-center p-3"><h6>Requests</h6><h3>{{ total_requests }}</h3></div></div>
+        <div class="col-md-3"><div class="card stat-card shadow text-center p-3"><h6>Active</h6><h3>{{ active_requests }}</h3></div></div>
+        <div class="col-md-3"><div class="card stat-card shadow text-center p-3"><h6>Completed</h6><h3>{{ completed_requests }}</h3></div></div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header"><h6 class="mb-0">Issue Type Statistics</h6></div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>Issue</th><th>Count</th></tr></thead>
+                        <tbody>
+                            {% for s in issue_stats %}
+                            <tr><td>{{ s[0] }}</td><td>{{ s[1] }}</td></tr>
+                            {% else %}
+                            <tr><td colspan="2" class="text-muted p-3">No data</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header"><h6 class="mb-0">Mechanics</h6></div>
+                <div class="card-body p-0">
+                    <table class="table table-sm mb-0">
+                        <thead><tr><th>Name</th><th>Status</th><th>Jobs</th></tr></thead>
+                        <tbody>
+                            {% for m in mechanics_list %}
+                            <tr>
+                                <td>{{ m[0] }}</td>
+                                <td><span class="badge {% if m[2] == 'Available' %}bg-success{% else %}bg-danger{% endif %}">{{ m[2] }}</span></td>
+                                <td>{{ m[4] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header"><h6 class="mb-0">Recent Service Requests</h6></div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light"><tr><th>ID</th><th>User</th><th>Mechanic</th><th>Issue</th><th>Status</th><th>Time</th></tr></thead>
+                    <tbody>
+                        {% for r in recent_requests %}
+                        <tr>
+                            <td>#{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] or 'Unassigned' }}</td>
+                            <td>{{ r[3] }}</td>
+                            <td><span class="badge status-badge status-{{ r[4]|replace(' ', '-') }}">{{ r[4] }}</span></td>
+                            <td>{{ r[5] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-header"><h6 class="mb-0">Registered Users</h6></div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light"><tr><th>Name</th><th>Phone</th><th>Email</th><th>Requests</th><th>Joined</th></tr></thead>
+                    <tbody>
+                        {% for u in users_list %}
+                        <tr><td>{{ u[0] }}</td><td>{{ u[1] }}</td><td>{{ u[2] or '-' }}</td><td>{{ u[4] }}</td><td>{{ u[3] }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

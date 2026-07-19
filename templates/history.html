@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Service History - AutoAssist{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h3 class="mb-4"><i class="fa-solid fa-clock-rotate-left"></i> Service History</h3>
+
+    {% if history_rows %}
+    <div class="row g-4">
+        {% for h in history_rows %}
+        <div class="col-md-6">
+            <div class="card shadow h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h5>Request #{{ h[0] }}</h5>
+                        <span class="badge status-badge status-{{ h[3]|replace(' ', '-') }}">{{ h[3] }}</span>
+                    </div>
+                    <p class="mb-1"><strong>Issue:</strong> {{ h[1] }}</p>
+                    <p class="mb-1"><strong>Description:</strong> {{ h[2] or 'N/A' }}</p>
+                    <p class="mb-1"><strong>Mechanic:</strong> {{ h[6] or 'Not assigned' }}</p>
+                    <p class="mb-1"><strong>Requested:</strong> {{ h[4] }}</p>
+                    {% if h[5] %}<p class="mb-1"><strong>Completed:</strong> {{ h[5] }}</p>{% endif %}
+
+                    {% if h[3] == 'Completed' and not h[7] %}
+                    <hr>
+                    <form method="POST" action="{{ url_for('user.submit_feedback', request_id=h[0]) }}">
+                        <label class="form-label">Rate this service</label>
+                        <select name="rating" class="form-select mb-2" required>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Poor</option>
+                            <option value="1">1 - Bad</option>
+                        </select>
+                        <textarea name="comments" class="form-control mb-2" placeholder="Comments (optional)"></textarea>
+                        <button class="btn btn-sm btn-primary">Submit Feedback</button>
+                    </form>
+                    {% elif h[7] %}
+                    <hr>
+                    <p class="mb-0">
+                        <strong>Your Rating:</strong>
+                        {% for i in range(h[7]) %}<i class="fa-solid fa-star text-warning"></i>{% endfor %}
+                        {% if h[8] %}<br><small class="text-muted">{{ h[8] }}</small>{% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card shadow text-center p-5">
+        <i class="fa-solid fa-inbox fa-3x text-muted mb-3"></i>
+        <h5>No service history yet</h5>
+        <p class="text-muted">Your completed repairs will appear here.</p>
+        <a href="{{ url_for('user.request_repair') }}" class="btn btn-primary">Request Mechanic</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

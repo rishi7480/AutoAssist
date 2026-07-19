@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Request Repair - AutoAssist{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0"><i class="fa-solid fa-triangle-exclamation"></i> Emergency Repair Request</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" id="requestForm">
+                        <div class="mb-3">
+                            <label class="form-label">Issue Type</label>
+                            <select name="issue_type" class="form-select" required>
+                                <option value="">Select issue...</option>
+                                <option value="Flat Tyre">Flat Tyre</option>
+                                <option value="Battery">Battery Problem</option>
+                                <option value="Engine">Engine Issue</option>
+                                <option value="Fuel">Out of Fuel</option>
+                                <option value="Chain">Chain Problem</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="3" placeholder="Describe the problem..." required></textarea>
+                        </div>
+                        <input type="hidden" name="latitude" id="latitude">
+                        <input type="hidden" name="longitude" id="longitude">
+                        <div class="mb-3">
+                            <label class="form-label">Your Location</label>
+                            <div id="requestMap" class="map-container"></div>
+                            <p class="text-muted small mt-2" id="locationStatus">Detecting your location...</p>
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-lg w-100" id="submitBtn" disabled>
+                            <i class="fa-solid fa-paper-plane"></i> Submit Emergency Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    initRequestMap('requestMap', 'latitude', 'longitude', 'locationStatus', 'submitBtn');
+});
+</script>
+{% endblock %}
